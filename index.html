@@ -12,8 +12,12 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    /* Eski kurulumdaki gibi: gradyan uzun, görünen kısımda sadece üstteki mavi-mor tonlar kalır,
+       turuncu/sarı kısım görünmeyen alta taşar. Daha mavi için 260% gibi büyüt, daha turuncu için küçült. */
     background: linear-gradient(180deg, #59529d 0%, #a2529c 45%, #f18c67 75%, #f7bc74 100%);
-    background-attachment: fixed;
+    background-size: 100% 220%;
+    background-position: top;
+    background-repeat: no-repeat;
   }
   /* Görünen kısım: sadece "... vaktine" + geri sayım */
   #kutu {
@@ -41,7 +45,7 @@
     // Sadece "... vaktine" + geri sayım gösterilir (84px - 264px arası);
     // üstteki arama çubuğu, alttaki vakit satırı ve "powered by" kırpılır.
     var GEN = 360, UST = 84, ALT = 264, YUK = ALT - UST;
-    var BOSLUK = 0.82; // kutunun kenarlarında biraz pay bırak
+    var BOSLUK = 0.92; // kutunun kenarlarında biraz pay bırak
 
     var kutu = document.getElementById('kutu');
     var f = document.getElementById('nv');
