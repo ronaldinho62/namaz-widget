@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Namaz Vakitleri</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(180deg, #59529d 0%, #a2529c 45%, #f18c67 75%, #f7bc74 100%);
+  }
+</style>
+</head>
+<body>
+<div style="display: flex; justify-content: center; align-items: center; width: 100%; height: 695px; overflow: hidden; background: linear-gradient(180deg, #59529d 0%, #a2529c 45%, #f18c67 75%, #f7bc74 100%);">
+    <iframe id="nv" width="670" height="695" src="https://namazvakitleri.com.tr/tr/widget/4935/true/row/all" style="transform: scale(1.5); transform-origin: center center; margin-top: 150px; position: relative; max-width: 100%; border: none; filter: invert(1) hue-rotate(200deg) brightness(1.2) contrast(1.1); mix-blend-mode: screen;"></iframe>
+</div>
+<script>
+  // Widget günlerce açık kalırsa takılmasın diye: her gece 00:01'de ve her 6 saatte bir yenilenir.
+  (function () {
+    var f = document.getElementById('nv');
+    var src = f.src;
+    function yenile() { f.src = src; }
+    function geceyePlanla() {
+      var simdi = new Date();
+      var hedef = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1, 0, 1, 0);
+      setTimeout(function () { yenile(); geceyePlanla(); }, hedef - simdi);
+    }
+    geceyePlanla();
+    setInterval(yenile, 6 * 60 * 60 * 1000);
+  })();
+</script>
+</body>
+</html>
