@@ -20,7 +20,6 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    overflow: hidden;
   }
   #nv {
     position: absolute;
@@ -39,9 +38,9 @@
 <script>
   (function () {
     // Widget içindeki ölçüler (piksel): içerik 360 genişliğinde.
-    // Sadece "... vaktine" + geri sayım gösterilir (70px - 264px arası);
+    // Sadece "... vaktine" + geri sayım gösterilir (84px - 264px arası);
     // üstteki arama çubuğu, alttaki vakit satırı ve "powered by" kırpılır.
-    var GEN = 360, UST = 70, ALT = 264, YUK = ALT - UST;
+    var GEN = 360, UST = 84, ALT = 264, YUK = ALT - UST;
     var BOSLUK = 0.92; // kutunun kenarlarında biraz pay bırak
 
     var kutu = document.getElementById('kutu');
@@ -56,6 +55,7 @@
       f.style.width = GEN + 'px';
       f.style.height = (ALT + 40) + 'px';
       f.style.top = (-UST * s) + 'px';
+      f.style.clipPath = 'inset(' + UST + 'px 0 40px 0)';
       f.style.transform = 'scale(' + s + ')';
     }
     sigdir();
