@@ -25,7 +25,7 @@
     left: 50%;
     top: 50%;
   }
-  #nv {
+  .nv {
     position: absolute;
     left: 0;
     border: none;
@@ -37,7 +37,8 @@
 </head>
 <body>
 <div id="kutu">
-  <iframe id="nv" src="https://namazvakitleri.com.tr/tr/widget/4935/true/row/all" scrolling="no"></iframe>
+  <iframe class="nv" src="https://namazvakitleri.com.tr/tr/widget/4935/true/row/all" scrolling="no"></iframe>
+  <iframe class="nv" src="https://namazvakitleri.com.tr/tr/widget/4935/true/row/all" scrolling="no"></iframe>
 </div>
 <script>
   (function () {
@@ -46,9 +47,13 @@
     // üstteki arama çubuğu, alttaki vakit satırı ve "powered by" kırpılır.
     var GEN = 360, UST = 84, ALT = 264, YUK = ALT - UST;
     var BOSLUK = 0.82; // kutunun kenarlarında biraz pay bırak
+    // Rakamları hafif kalınlaştırma: ikinci kopya bu kadar sağa kaydırılıp üst üste bindirilir.
+    // 0 = kapalı (eski hâli), 0.6 = çok hafif, 1 = biraz daha kalın.
+    var KALINLIK = 0.6;
 
     var kutu = document.getElementById('kutu');
-    var f = document.getElementById('nv');
+    var kopyalar = document.querySelectorAll('.nv');
+    if (KALINLIK <= 0) { kopyalar[1].remove(); kopyalar = [kopyalar[0]]; }
 
     function sigdir() {
       var s = Math.min(window.innerWidth / GEN, window.innerHeight / YUK) * BOSLUK;
@@ -56,18 +61,22 @@
       kutu.style.height = (YUK * s) + 'px';
       kutu.style.marginLeft = (-GEN * s / 2) + 'px';
       kutu.style.marginTop = (-YUK * s / 2) + 'px';
-      f.style.width = GEN + 'px';
-      f.style.height = (ALT + 40) + 'px';
-      f.style.top = (-UST * s) + 'px';
-      f.style.clipPath = 'inset(' + UST + 'px 0 40px 0)';
-      f.style.transform = 'scale(' + s + ')';
+      for (var i = 0; i < kopyalar.length; i++) {
+        var f = kopyalar[i];
+        f.style.width = GEN + 'px';
+        f.style.height = (ALT + 40) + 'px';
+        f.style.top = (-UST * s) + 'px';
+        f.style.left = (i * KALINLIK * s) + 'px';
+        f.style.clipPath = 'inset(' + UST + 'px 0 40px 0)';
+        f.style.transform = 'scale(' + s + ')';
+      }
     }
     sigdir();
     window.addEventListener('resize', sigdir);
 
     // Günlerce açık kalırsa takılmasın: her gece 00:01'de ve her 6 saatte bir yenilenir.
-    var src = f.src;
-    function yenile() { f.src = src; }
+    var src = kopyalar[0].src;
+    function yenile() { for (var i = 0; i < kopyalar.length; i++) kopyalar[i].src = src; }
     function geceyePlanla() {
       var simdi = new Date();
       var hedef = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1, 0, 1, 0);
