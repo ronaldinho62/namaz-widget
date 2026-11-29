@@ -9,20 +9,59 @@
   html, body {
     margin: 0;
     padding: 0;
+    width: 100%;
     height: 100%;
     overflow: hidden;
     background: linear-gradient(180deg, #59529d 0%, #a2529c 45%, #f18c67 75%, #f7bc74 100%);
+    background-attachment: fixed;
+  }
+  /* Görünen kısım: sadece "... vaktine" + geri sayım */
+  #kutu {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    overflow: hidden;
+  }
+  #nv {
+    position: absolute;
+    left: 0;
+    border: none;
+    transform-origin: 0 0;
+    filter: invert(1) hue-rotate(200deg) brightness(1.2) contrast(1.1);
+    mix-blend-mode: screen;
   }
 </style>
 </head>
 <body>
-<div style="display: flex; justify-content: center; align-items: center; width: 100%; height: 695px; overflow: hidden; background: linear-gradient(180deg, #59529d 0%, #a2529c 45%, #f18c67 75%, #f7bc74 100%);">
-    <iframe id="nv" width="670" height="695" src="https://namazvakitleri.com.tr/tr/widget/4935/true/row/all" style="transform: scale(1.5); transform-origin: center center; margin-top: 150px; position: relative; max-width: 100%; border: none; filter: invert(1) hue-rotate(200deg) brightness(1.2) contrast(1.1); mix-blend-mode: screen;"></iframe>
+<div id="kutu">
+  <iframe id="nv" src="https://namazvakitleri.com.tr/tr/widget/4935/true/row/all" scrolling="no"></iframe>
 </div>
 <script>
-  // Widget günlerce açık kalırsa takılmasın diye: her gece 00:01'de ve her 6 saatte bir yenilenir.
   (function () {
+    // Widget içindeki ölçüler (piksel): içerik 360 genişliğinde.
+    // Sadece "... vaktine" + geri sayım gösterilir (70px - 264px arası);
+    // üstteki arama çubuğu, alttaki vakit satırı ve "powered by" kırpılır.
+    var GEN = 360, UST = 70, ALT = 264, YUK = ALT - UST;
+    var BOSLUK = 0.92; // kutunun kenarlarında biraz pay bırak
+
+    var kutu = document.getElementById('kutu');
     var f = document.getElementById('nv');
+
+    function sigdir() {
+      var s = Math.min(window.innerWidth / GEN, window.innerHeight / YUK) * BOSLUK;
+      kutu.style.width = (GEN * s) + 'px';
+      kutu.style.height = (YUK * s) + 'px';
+      kutu.style.marginLeft = (-GEN * s / 2) + 'px';
+      kutu.style.marginTop = (-YUK * s / 2) + 'px';
+      f.style.width = GEN + 'px';
+      f.style.height = (ALT + 40) + 'px';
+      f.style.top = (-UST * s) + 'px';
+      f.style.transform = 'scale(' + s + ')';
+    }
+    sigdir();
+    window.addEventListener('resize', sigdir);
+
+    // Günlerce açık kalırsa takılmasın: her gece 00:01'de ve her 6 saatte bir yenilenir.
     var src = f.src;
     function yenile() { f.src = src; }
     function geceyePlanla() {
